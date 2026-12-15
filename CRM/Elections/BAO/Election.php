@@ -14,6 +14,7 @@ class CRM_Elections_BAO_Election extends CRM_Elections_DAO_Election {
   public static $RESULTS_NO_QUORUM = 'noquorum';
   public static $RESULTS_SENATE = 'senate';
   public static $RESULTS_SENATE_LOT = 'senatelot';
+  public static $RESULTS_ALL_ELECTED_ELSEWHERE = 'allelectedelsewhere';
 
   public static function getResultStatues() {
     return [
@@ -28,6 +29,7 @@ class CRM_Elections_BAO_Election extends CRM_Elections_DAO_Election {
       'results_no_quorum' => self::$RESULTS_NO_QUORUM,
       'results_senate' => self::$RESULTS_SENATE,
       'results_senate_lot' => self::$RESULTS_SENATE_LOT,
+      'results_all_elected_elsewhere' => self::$RESULTS_ALL_ELECTED_ELSEWHERE,
     ];
   }
 

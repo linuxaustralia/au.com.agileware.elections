@@ -322,6 +322,27 @@ class CRM_Elections_Upgrader extends CRM_Extension_Upgrader_Base {
   }
 
   /**
+   * Version 2.3.0: how each position is counted (instant-runoff, which every existing position uses, or the
+   * Senate count for proportional multi-seat positions).
+   */
+  public function upgrade_20140() {
+    Civi::log()->info('Applying update 20140');
+    $this->ensureColumn('civicrm_election_position', 'counting_method', "VARCHAR(32) NOT NULL DEFAULT 'irv'");
+    return TRUE;
+  }
+
+  /**
+   * Version 2.3.0: an election can opt in to limiting each person to one position. Once someone is
+   * elected to a position, they are excluded from the count of every position counted after it
+   * (the election's order on the ballot).
+   */
+  public function upgrade_20150() {
+    Civi::log()->info('Applying update 20150');
+    $this->ensureColumn('civicrm_election', 'limit_one_position_per_person', 'TINYINT NULL DEFAULT 0');
+    return TRUE;
+  }
+
+  /**
    * Add a column unless it already exists, so upgrade steps can safely be re-run.
    *
    * @param string $table
@@ -333,16 +354,6 @@ class CRM_Elections_Upgrader extends CRM_Extension_Upgrader_Base {
     if (!CRM_Core_BAO_SchemaHandler::checkIfFieldExists($table, $column)) {
       CRM_Core_DAO::executeQuery("ALTER TABLE `$table` ADD COLUMN `$column` $definition");
     }
-  }
-
-  /**
-   * Version 2.3.0: how each position is counted (instant-runoff, which every existing position uses, or the
-   * Senate count for proportional multi-seat positions).
-   */
-  public function upgrade_20140() {
-    Civi::log()->info('Applying update 20140');
-    $this->ensureColumn('civicrm_election_position', 'counting_method', "VARCHAR(32) NOT NULL DEFAULT 'irv'");
-    return TRUE;
   }
 
 }

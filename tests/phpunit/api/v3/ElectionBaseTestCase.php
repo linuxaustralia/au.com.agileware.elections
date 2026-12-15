@@ -44,6 +44,8 @@ class api_v3_ElectionBaseTestCase extends \PHPUnit\Framework\TestCase implements
     $upgrader->upgrade_20110();
     $upgrader->upgrade_20120();
     $upgrader->upgrade_20130();
+    $upgrader->upgrade_20140();
+    $upgrader->upgrade_20150();
     return $env;
   }
 
